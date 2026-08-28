@@ -1,0 +1,26 @@
+{
+  "_doc": "Paramètres métier saisis à la main. Adapter chaque valeur à votre société (voir docs/INSTALLATION.md).",
+  "salaries": {},
+  "machinesPurchased": 0,
+  "cacTarget": 0,
+  "acquisitionSpend": {},
+  "associates": [
+    {
+      "name": "Associé 1",
+      "aliases": [
+        "ALIAS BANQUE 1"
+      ],
+      "balance": 0,
+      "asOf": ""
+    },
+    {
+      "name": "Associé 2",
+      "aliases": [
+        "ALIAS BANQUE 2"
+      ],
+      "balance": 0,
+      "asOf": ""
+    }
+  ],
+  "loans": []
+}

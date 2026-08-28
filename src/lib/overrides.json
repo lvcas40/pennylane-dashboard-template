@@ -1,0 +1,8 @@
+{
+  "byCustomerName": {
+    "_exemple UN CLIENT": "oneoff"
+  },
+  "bySupplierName": {
+    "_exemple UN FOURNISSEUR": "fixed"
+  }
+}

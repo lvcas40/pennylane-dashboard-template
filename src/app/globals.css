@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Design system — dérivé de la marque Cena Café (cena.cafe)
+   Encre navy #293553 · fond greige #EDECE8 · accent périwinkle #CADAF8
+   étincelle orange #EE721A (rare) · titres Montserrat. Sobre, pro, dense.
+--------------------------------------------------------------------------- */
+:root {
+  /* Surfaces & texte */
+  --background: #edece8; /* greige de marque */
+  --surface: #ffffff;
+  --surface-2: #f6f5f1; /* encart / zone en creux */
+  --foreground: #293553; /* navy — encre primaire */
+  --muted: #767e92; /* gris-navy secondaire */
+  --muted-strong: #4a536a; /* texte secondaire appuyé */
+  --border: #e2e0d7; /* hairline chaude sur greige */
+  --border-strong: #d3d0c5;
+
+  /* Marque */
+  --accent: #293553; /* navy — actions primaires, nav active, emphase */
+  --accent-hover: #1f2940;
+  --accent-contrast: #f4f3ef; /* crème sur navy */
+  --accent-soft: #e7ebf7; /* lavis périwinkle — survols, chips douces */
+  --periwinkle: #cadaf8; /* accent doux appuyé */
+  --spark: #ee721a; /* orange énergie — usage rare */
+
+  /* Sémantique */
+  --danger: #c0392b;
+  --danger-soft: #f6e3e0;
+  --success: #2f7d5b;
+  --success-soft: #e3efe9;
+  --warn: #b5701f;
+
+  /* Catégories (encodage donnée — inchangé) */
+  --recurrent: #2f7d5b; /* vert */
+  --cafe: #b5701f; /* café */
+  --oneoff: #3763b4; /* bleu */
+  --musee: #0f8a8a; /* café du musée */
+
+  --ring: #293553;
+  --shadow-card: 0 1px 2px rgba(41, 53, 83, 0.04), 0 6px 20px -12px rgba(41, 53, 83, 0.14);
+  --shadow-pop: 0 8px 30px -8px rgba(41, 53, 83, 0.22);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-accent-soft: var(--accent-soft);
+  --color-periwinkle: var(--periwinkle);
+  --color-spark: var(--spark);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-recurrent: var(--recurrent);
+  --color-cafe: var(--cafe);
+  --color-oneoff: var(--oneoff);
+  --color-musee: var(--musee);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warn: var(--warn);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-montserrat);
+  --shadow-card: var(--shadow-card);
+  --shadow-pop: var(--shadow-pop);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Titres en Montserrat (signature de marque). Le poids/format reste piloté
+   par les classes utilitaires des composants. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: var(--periwinkle);
+  color: var(--foreground);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Chiffres alignés partout où on tabule. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ---------------------------------------------------------------------------
+   Tableaux de données — en-tête collant, hover de ligne, chiffres en mono.
+   S'applique via la classe `.data-table` ; les alignements (text-right…)
+   restent pilotés par les classes utilitaires sur chaque cellule.
+--------------------------------------------------------------------------- */
+.data-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.data-table thead th {
+  background: var(--surface-2);
+  color: var(--muted);
+  font-family: var(--font-display), var(--font-sans), system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+/* En-tête collant uniquement quand le tableau vit dans un conteneur qui défile. */
+.overflow-auto > .data-table thead th,
+.overflow-y-auto > .data-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.data-table tbody td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.data-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.data-table tbody tr {
+  transition: background-color 0.12s ease;
+}
+.data-table tbody tr:hover td {
+  background: var(--accent-soft);
+}
+/* Cellules chiffrées (déjà marquées tabular-nums / tnum) : mono aligné. */
+.data-table .tabular-nums,
+.data-table .tnum {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Variante compacte : matrices mensuelles denses (Bilan, Projection, listes). */
+.data-table--compact thead th,
+.data-table--compact tbody td {
+  padding: 6px 10px;
+}
+.data-table--compact .tabular-nums,
+.data-table--compact .tnum {
+  font-size: 0.78rem;
+}
